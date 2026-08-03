@@ -354,6 +354,7 @@ the value of stock parts increases with the rating.
 	return local_tags
 
 /datum/controller/subsystem/spawn_data/proc/valid_candidates(
+<<<<<<< Updated upstream
 	//public list<path>
 		list/tags,
 		list/bad_tags,
@@ -367,6 +368,28 @@ the value of stock parts increases with the rating.
 	) // Sorry, but otherwise it's unreadable
 	var/list/candidates = spawn_by_tag(tags)
 	candidates -= spawn_by_tag(bad_tags)
+=======
+	list/tags,
+	list/bad_tags,
+	allow_blacklist=FALSE,
+	low_price=0,
+	top_price=0,
+	filter_density=FALSE,
+	list/include,
+	list/exclude,
+	list/should_be_include_tags
+)
+	var/cache_key = get_cache_key(tags, bad_tags, allow_blacklist, low_price, top_price, filter_density, include, exclude)
+	if(cache_key in cached_valid_candidates)
+		return cached_valid_candidates[cache_key]
+
+	var/list/candidates = spawn_by_tag(tags)
+
+	// Remove bad tags
+	for(var/tag in bad_tags)
+		candidates -= all_spawn_by_tag[tag]
+
+>>>>>>> Stashed changes
 	if(!allow_blacklist)
 		var/atom/movable/A
 		for(var/path in candidates)
